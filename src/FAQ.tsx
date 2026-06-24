@@ -1,6 +1,7 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ChevronDown, X } from "lucide-react";
+import { useLanguage } from "./context/LanguageContext";
 
 interface FAQItem {
   question: string;
@@ -12,64 +13,10 @@ interface FAQCategory {
   items: FAQItem[];
 }
 
-const faqCategories: FAQCategory[] = [
-  {
-    label: "About Neko",
-    items: [
-      {
-        question: "What is Neko Protocol?",
-        answer:
-          "Neko Protocol is a decentralized lending and borrowing platform built on the Stellar blockchain. It allows users to unlock liquidity from real-world assets (RWAs) by using them as collateral to borrow or lend digital assets.",
-      },
-      {
-        question: "What is Neko's mission?",
-        answer:
-          "Our mission is to bridge the gap between traditional finance and decentralized finance by enabling real-world assets to participate in the DeFi ecosystem. We aim to make financial services more accessible, transparent, and efficient for everyone.",
-      },
-      {
-        question: "Why was Neko built on Stellar?",
-        answer:
-          "Stellar offers fast, low-cost transactions and a strong focus on real-world asset tokenization. Its Soroban smart contract platform provides a secure and efficient environment ideal for building DeFi protocols that interact with traditional financial instruments.",
-      },
-    ],
-  },
-  {
-    label: "For users",
-    items: [
-      {
-        question: "How do I get started with Neko?",
-        answer:
-          "Simply visit the Neko Protocol dApp, connect your Stellar wallet, and you can start lending or borrowing right away. No sign-ups or KYC required — just connect and go.",
-      },
-      {
-        question: "How does lending and borrowing work?",
-        answer:
-          "Lenders deposit assets into liquidity pools and earn yield over time. Borrowers can use their tokenized real-world assets as collateral to take out loans. Interest rates are determined algorithmically based on supply and demand.",
-      },
-    ],
-  },
-  {
-    label: "General",
-    items: [
-      {
-        question: "What are Real World Assets (RWAs)?",
-        answer:
-          "Real World Assets are physical or traditional financial assets — like real estate, invoices, or commodities — that have been tokenized on-chain. Neko Protocol enables these assets to be used within DeFi, bridging traditional finance with blockchain.",
-      },
-      {
-        question: "Is Neko Protocol safe to use?",
-        answer:
-          "Neko Protocol is built with security as a priority. Smart contracts are developed using Soroban on Stellar, and the protocol follows best practices for on-chain security. However, as with any DeFi protocol, users should do their own research and understand the risks involved.",
-      },
-    ],
-  },
-];
-
 function AccordionItem({
   item,
   isOpen,
   onToggle,
-  index,
 }: {
   item: FAQItem;
   isOpen: boolean;
@@ -122,7 +69,7 @@ function AccordionItem({
               className="overflow-hidden"
             >
               <div className="px-8 pb-8">
-                <p className="text-white/50 text-base leading-relaxed font-light">
+                <p className="text-white/50 text-base leading-relaxed font-light whitespace-pre-line">
                   {item.answer}
                 </p>
               </div>
@@ -144,12 +91,12 @@ function Tabs({
   onSelect: (index: number) => void;
 }) {
   return (
-    <div className="flex gap-2 p-1.5 rounded-full bg-white/5 border border-white/10">
+    <div className="flex gap-2 p-1.5 rounded-full bg-white/5 border border-white/10 overflow-x-auto max-w-full no-scrollbar">
       {categories.map((cat, i) => (
         <button
           key={cat.label}
           onClick={() => onSelect(i)}
-          className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 ${
+          className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 whitespace-nowrap ${
             activeIndex === i
               ? "bg-white text-black shadow-lg"
               : "text-white/40 hover:text-white/70"
@@ -163,8 +110,38 @@ function Tabs({
 }
 
 const FAQ: React.FC = () => {
+  const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState(0);
   const [openIndex, setOpenIndex] = useState(0);
+
+  const categoryKeys = [
+    "aboutNeko",
+    "forUsers",
+    "forDevelopers",
+    "forBusinesses",
+    "general",
+  ];
+
+  const faqCategories: FAQCategory[] = categoryKeys.map((catKey) => {
+    const title = t(`faq.${catKey}.title`);
+    const items: FAQItem[] = [];
+
+    for (let i = 1; i <= 10; i++) {
+      const question = t(`faq.${catKey}.q${i}`);
+      const answer = t(`faq.${catKey}.a${i}`);
+      
+      // Stop if key isn't found (fallback returns the key name itself)
+      if (question === `faq.${catKey}.q${i}` || !question) {
+        break;
+      }
+      items.push({ question, answer });
+    }
+
+    return {
+      label: title,
+      items,
+    };
+  });
 
   const activeCategory = faqCategories[activeTab];
 
@@ -174,10 +151,10 @@ const FAQ: React.FC = () => {
         {/* Header */}
         <div className="text-center mb-24 space-y-6">
           <h2 className="text-5xl md:text-7xl font-bold text-white tracking-tight leading-[1.1]">
-            Answers to your<br/>questions
+            {t("faq.headlineLine1")}<br />{t("faq.headlineLine2")}
           </h2>
           <p className="text-white/50 text-xl max-w-2xl mx-auto font-light">
-            Find everything you need to know about Neko and the future of RWAs.
+            {t("faq.subheadline")}
           </p>
         </div>
 
@@ -186,7 +163,10 @@ const FAQ: React.FC = () => {
           <Tabs
             categories={faqCategories}
             activeIndex={activeTab}
-            onSelect={(i) => { setActiveTab(i); setOpenIndex(0); }}
+            onSelect={(i) => {
+              setActiveTab(i);
+              setOpenIndex(0);
+            }}
           />
         </div>
 
@@ -201,12 +181,14 @@ const FAQ: React.FC = () => {
               transition={{ duration: 0.4 }}
               className="flex flex-col gap-4"
             >
-              {activeCategory.items.map((item, index) => (
+              {activeCategory?.items.map((item, index) => (
                 <AccordionItem
                   key={`${activeTab}-${index}`}
                   item={item}
                   isOpen={openIndex === index}
-                  onToggle={() => setOpenIndex(openIndex === index ? -1 : index)}
+                  onToggle={() =>
+                    setOpenIndex(openIndex === index ? -1 : index)
+                  }
                   index={index}
                 />
               ))}

@@ -1,7 +1,13 @@
 import React, { useEffect, useRef, useCallback } from "react";
-import { X, Twitter, Linkedin, Instagram, Github, Discord } from "lucide-react";
+import { X } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import Neko from "/Neko.svg";
+import { useLanguage } from "./context/LanguageContext";
+import { DiscordIcon } from "./components/icons/social-media/DiscordIcon";
+import { GitHubIcon } from "./components/icons/social-media/GitHubIcon";
+import { InstagramIcon } from "./components/icons/social-media/InstagramIcon";
+import { LinkedInIcon } from "./components/icons/social-media/LinkedInIcon";
+import { XIcon } from "./components/icons/social-media/XIcon";
 
 interface FullscreenMenuOverlayProps {
   isOpen: boolean;
@@ -15,6 +21,7 @@ const FullscreenMenuOverlay: React.FC<FullscreenMenuOverlayProps> = ({
   const overlayRef = useRef<HTMLDivElement>(null);
   const firstFocusableRef = useRef<HTMLButtonElement>(null);
   const lastFocusableRef = useRef<HTMLAnchorElement>(null);
+  const { locale, setLocale } = useLanguage();
 
   // Focus trap implementation
   useEffect(() => {
@@ -82,11 +89,11 @@ const FullscreenMenuOverlay: React.FC<FullscreenMenuOverlayProps> = ({
   ];
 
   const socialIcons = [
-    { icon: Twitter, href: "https://twitter.com", label: "Twitter" },
-    { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-    { icon: Instagram, href: "https://instagram.com", label: "Instagram" },
-    { icon: Github, href: "https://github.com", label: "GitHub" },
-    { icon: Discord, href: "https://discord.com", label: "Discord" },
+    { icon: XIcon, href: "https://twitter.com", label: "Twitter" },
+    { icon: LinkedInIcon, href: "https://linkedin.com", label: "LinkedIn" },
+    { icon: InstagramIcon, href: "https://instagram.com", label: "Instagram" },
+    { icon: GitHubIcon, href: "https://github.com", label: "GitHub" },
+    { icon: DiscordIcon, href: "https://discord.com", label: "Discord" },
   ];
 
   const handleClickOutside = useCallback(
@@ -154,15 +161,16 @@ const FullscreenMenuOverlay: React.FC<FullscreenMenuOverlayProps> = ({
                   <button className="hidden md:inline px-4 py-2 text-white border border-white/30 rounded-full text-sm font-medium hover:bg-white/10 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-white">
                     Discover
                   </button>
-                  <select className="px-3 py-2 bg-white/10 text-white border border-white/30 rounded-lg text-xs md:text-sm font-medium hover:bg-white/20 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-white appearance-none cursor-pointer">
+                  <select
+                    value={locale}
+                    onChange={(e) => setLocale(e.target.value as "en" | "es")}
+                    className="px-3 py-2 bg-white/10 text-white border border-white/30 rounded-lg text-xs md:text-sm font-medium hover:bg-white/20 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-white appearance-none cursor-pointer"
+                  >
                     <option value="en" className="text-[#081F5C]">
                       English
                     </option>
                     <option value="es" className="text-[#081F5C]">
-                      Spanish
-                    </option>
-                    <option value="fr" className="text-[#081F5C]">
-                      French
+                      Español
                     </option>
                   </select>
                 </div>
