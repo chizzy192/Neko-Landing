@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useCallback } from "react";
-import { X, Twitter, Linkedin, Instagram, Github, Discord } from "lucide-react";
+import { X, Twitter, Linkedin, Instagram, Github, MessageSquare as Discord } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import Neko from "/Neko.svg";
 

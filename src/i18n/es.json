@@ -1,0 +1,63 @@
+{
+  "faq": {
+    "title": "Preguntas frecuentes",
+    "headline": "Tenemos todas las respuestas que",
+    "headlineHighlight": "necesitas",
+    "subheadline": "Encuentra respuestas a las preguntas comunes sobre Neko, nuestra misión, tecnología y cómo participar",
+    "tabs": {
+      "about": "Sobre Neko",
+      "users": "Para usuarios",
+      "developers": "Para desarrolladores",
+      "partners": "Para empresas y socios",
+      "general": "General y técnico"
+    },
+    "about": {
+      "q1": "¿Qué es Neko?",
+      "a1": "Neko es un protocolo descentralizado construido en Stellar diseñado para conectar activos del mundo real con ecosistemas DeFi.",
+      "q2": "¿Cómo conecta Neko los activos del mundo real con DeFi?",
+      "a2": "Neko tokeniza activos físicos como bienes raíces y facturas en Stellar, permitiendo su uso como colateral o comercio en DeFi.",
+      "q3": "¿Qué diferencia a Neko de otros protocolos DeFi?",
+      "a3": "Neko aprovecha la rápida liquidación, bajas tarifas y contratos inteligentes Soroban de Stellar optimizados para activos del mundo real.",
+      "q4": "¿Neko está construido sobre la cadena de bloques Stellar?",
+      "a4": "Sí, Neko Protocol está construido nativamente sobre Stellar utilizando contratos inteligentes Soroban."
+    },
+    "users": {
+      "q1": "¿Cómo puedo acceder a activos tokenizados a través de Neko?",
+      "a1": "Conecta tu billetera compatible con Stellar a la aplicación Neko para explorar, prestar o solicitar préstamos contra activos tokenizados.",
+      "q2": "¿Qué tipo de productos financieros puedo usar con Neko?",
+      "a2": "Los usuarios pueden acceder a préstamos colateralizados, fondos de activos del mundo real con rendimiento y productos de crédito estructurados.",
+      "q3": "¿Es seguro usar Neko?",
+      "a3": "Los contratos inteligentes de Neko están construidos con estrictos controles de seguridad y auditados en la red Stellar.",
+      "q4": "¿Necesito una billetera de criptomonedas para usar Neko?",
+      "a4": "Sí, se requiere una billetera compatible con Stellar como Freighter o Albedo para interactuar con los activos en la cadena."
+    },
+    "developers": {
+      "q1": "¿Cómo pueden los desarrolladores integrar Neko en sus aplicaciones o billeteras?",
+      "a1": "Los desarrolladores pueden usar el SDK TypeScript de Neko y las API REST para consultar el estado de activos e interactuar con contratos Soroban.",
+      "q2": "¿Qué proporcionan el SDK y la API de Neko?",
+      "a2": "El SDK proporciona envoltorios de contratos, asistentes de transacciones y oyentes de eventos en tiempo real para testnet y mainnet de Stellar.",
+      "q3": "¿Cuánto tiempo toma habitualmente la integración?",
+      "a3": "La integración básica con componentes de interfaz preconstruidos o ganchos SDK se puede completar en unas pocas horas.",
+      "q4": "¿Dónde pueden los desarrolladores encontrar documentación o entornos de prueba?",
+      "a4": "La documentación y las vinculaciones de contratos para testnet Soroban están disponibles en el repositorio oficial de GitHub de Neko Protocol."
+    },
+    "partners": {
+      "q1": "¿Cómo pueden las aplicaciones fintech o billeteras asociarse con Neko?",
+      "a1": "Las fintechs pueden asociarse con Neko para originar préstamos RWA, suministrar liquidez institucional o integrar tokenización de activos en su plataforma.",
+      "q2": "¿Se puede adaptar Neko a casos de uso o requisitos específicos?",
+      "a2": "Sí, la arquitectura modular de contratos de Neko permite términos de crédito personalizados, controles de cumplimiento y estructuras de colateral.",
+      "q3": "¿Qué tipo de experiencias financieras pueden construir los socios con Neko?",
+      "a3": "Los socios pueden construir plataformas de factoraje de facturas, dApps de rendimiento fraccionado de bienes raíces y soluciones de financiamiento de comercio transfronterizo."
+    },
+    "general": {
+      "q1": "¿Qué redes o protocolos pueden interactuar con Neko?",
+      "a1": "Neko opera nativamente en testnet y mainnet de Stellar, con puentes de cadenas cruzadas que conectan con redes EVM.",
+      "q2": "¿Neko cobra tarifas por transacciones o integraciones?",
+      "a2": "Neko cobra tarifas de protocolo mínimas en originación de préstamos y distribución de rendimientos, igualando los bajos costos de Stellar.",
+      "q3": "¿Cómo garantiza Neko la transparencia y estabilidad para los RWAs?",
+      "a3": "Todas las reservas de activos, valoraciones y estados del contrato se registran inmutablemente en Stellar con auditabilidad en tiempo real.",
+      "q4": "¿Dónde puedo obtener más información o mantenerme actualizado sobre Neko?",
+      "a4": "Sigue a Neko Protocol en GitHub, Twitter/X y únete a la comunidad de Discord para recibir actualizaciones y anuncios para desarrolladores."
+    }
+  }
+}

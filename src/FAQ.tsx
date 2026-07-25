@@ -1,6 +1,10 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { ChevronDown, X } from "lucide-react";
+import { ChevronDown, X, Globe } from "lucide-react";
+import enLocale from "./i18n/en.json";
+import esLocale from "./i18n/es.json";
+
+export type Language = "en" | "es";
 
 interface FAQItem {
   question: string;
@@ -8,73 +12,23 @@ interface FAQItem {
 }
 
 interface FAQCategory {
+  key: string;
   label: string;
   items: FAQItem[];
 }
 
-const faqCategories: FAQCategory[] = [
-  {
-    label: "About Neko",
-    items: [
-      {
-        question: "What is Neko Protocol?",
-        answer:
-          "Neko Protocol is a decentralized lending and borrowing platform built on the Stellar blockchain. It allows users to unlock liquidity from real-world assets (RWAs) by using them as collateral to borrow or lend digital assets.",
-      },
-      {
-        question: "What is Neko's mission?",
-        answer:
-          "Our mission is to bridge the gap between traditional finance and decentralized finance by enabling real-world assets to participate in the DeFi ecosystem. We aim to make financial services more accessible, transparent, and efficient for everyone.",
-      },
-      {
-        question: "Why was Neko built on Stellar?",
-        answer:
-          "Stellar offers fast, low-cost transactions and a strong focus on real-world asset tokenization. Its Soroban smart contract platform provides a secure and efficient environment ideal for building DeFi protocols that interact with traditional financial instruments.",
-      },
-    ],
-  },
-  {
-    label: "For users",
-    items: [
-      {
-        question: "How do I get started with Neko?",
-        answer:
-          "Simply visit the Neko Protocol dApp, connect your Stellar wallet, and you can start lending or borrowing right away. No sign-ups or KYC required — just connect and go.",
-      },
-      {
-        question: "How does lending and borrowing work?",
-        answer:
-          "Lenders deposit assets into liquidity pools and earn yield over time. Borrowers can use their tokenized real-world assets as collateral to take out loans. Interest rates are determined algorithmically based on supply and demand.",
-      },
-    ],
-  },
-  {
-    label: "General",
-    items: [
-      {
-        question: "What are Real World Assets (RWAs)?",
-        answer:
-          "Real World Assets are physical or traditional financial assets — like real estate, invoices, or commodities — that have been tokenized on-chain. Neko Protocol enables these assets to be used within DeFi, bridging traditional finance with blockchain.",
-      },
-      {
-        question: "Is Neko Protocol safe to use?",
-        answer:
-          "Neko Protocol is built with security as a priority. Smart contracts are developed using Soroban on Stellar, and the protocol follows best practices for on-chain security. However, as with any DeFi protocol, users should do their own research and understand the risks involved.",
-      },
-    ],
-  },
-];
+function getLocaleData(lang: Language) {
+  return lang === "es" ? esLocale.faq : enLocale.faq;
+}
 
 function AccordionItem({
   item,
   isOpen,
   onToggle,
-  index,
 }: {
   item: FAQItem;
   isOpen: boolean;
   onToggle: () => void;
-  index: number;
 }) {
   return (
     <div className="relative group">
@@ -88,6 +42,7 @@ function AccordionItem({
         <button
           onClick={onToggle}
           className="w-full flex items-center justify-between px-8 py-6 cursor-pointer text-left"
+          aria-expanded={isOpen}
         >
           <span
             className={`text-lg font-bold transition-colors duration-300 pr-4 ${
@@ -99,9 +54,7 @@ function AccordionItem({
 
           <div
             className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 ${
-              isOpen
-                ? "bg-white text-black"
-                : "bg-white/5 text-white/40"
+              isOpen ? "bg-white text-black" : "bg-white/5 text-white/40"
             }`}
           >
             {isOpen ? (
@@ -144,12 +97,12 @@ function Tabs({
   onSelect: (index: number) => void;
 }) {
   return (
-    <div className="flex gap-2 p-1.5 rounded-full bg-white/5 border border-white/10">
+    <div className="flex flex-wrap justify-center gap-2 p-1.5 rounded-3xl bg-white/5 border border-white/10">
       {categories.map((cat, i) => (
         <button
-          key={cat.label}
+          key={cat.key}
           onClick={() => onSelect(i)}
-          className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 ${
+          className={`px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 ${
             activeIndex === i
               ? "bg-white text-black shadow-lg"
               : "text-white/40 hover:text-white/70"
@@ -163,21 +116,92 @@ function Tabs({
 }
 
 const FAQ: React.FC = () => {
+  const [lang, setLang] = useState<Language>("en");
   const [activeTab, setActiveTab] = useState(0);
-  const [openIndex, setOpenIndex] = useState(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
-  const activeCategory = faqCategories[activeTab];
+  const dict = getLocaleData(lang);
+
+  const faqCategories: FAQCategory[] = [
+    {
+      key: "about",
+      label: dict.tabs.about,
+      items: [
+        { question: dict.about.q1, answer: dict.about.a1 },
+        { question: dict.about.q2, answer: dict.about.a2 },
+        { question: dict.about.q3, answer: dict.about.a3 },
+        { question: dict.about.q4, answer: dict.about.a4 },
+      ],
+    },
+    {
+      key: "users",
+      label: dict.tabs.users,
+      items: [
+        { question: dict.users.q1, answer: dict.users.a1 },
+        { question: dict.users.q2, answer: dict.users.a2 },
+        { question: dict.users.q3, answer: dict.users.a3 },
+        { question: dict.users.q4, answer: dict.users.a4 },
+      ],
+    },
+    {
+      key: "developers",
+      label: dict.tabs.developers,
+      items: [
+        { question: dict.developers.q1, answer: dict.developers.a1 },
+        { question: dict.developers.q2, answer: dict.developers.a2 },
+        { question: dict.developers.q3, answer: dict.developers.a3 },
+        { question: dict.developers.q4, answer: dict.developers.a4 },
+      ],
+    },
+    {
+      key: "partners",
+      label: dict.tabs.partners,
+      items: [
+        { question: dict.partners.q1, answer: dict.partners.a1 },
+        { question: dict.partners.q2, answer: dict.partners.a2 },
+        { question: dict.partners.q3, answer: dict.partners.a3 },
+      ],
+    },
+    {
+      key: "general",
+      label: dict.tabs.general,
+      items: [
+        { question: dict.general.q1, answer: dict.general.a1 },
+        { question: dict.general.q2, answer: dict.general.a2 },
+        { question: dict.general.q3, answer: dict.general.a3 },
+        { question: dict.general.q4, answer: dict.general.a4 },
+      ],
+    },
+  ];
+
+  const activeCategory = faqCategories[activeTab] || faqCategories[0];
 
   return (
-    <section className="relative py-32 overflow-hidden bg-black">
+    <section className="relative py-32 overflow-hidden bg-black" id="faq">
       <div className="w-full max-w-[90%] mx-auto relative z-10 px-4">
-        {/* Header */}
-        <div className="text-center mb-24 space-y-6">
+        {/* Language toggle header */}
+        <div className="flex justify-end mb-6">
+          <button
+            onClick={() => setLang(lang === "en" ? "es" : "en")}
+            className="flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 text-white/70 hover:text-white hover:border-white/20 transition-all text-xs font-semibold"
+            aria-label="Toggle language"
+          >
+            <Globe className="w-3.5 h-3.5" />
+            <span>{lang === "en" ? "Español" : "English"}</span>
+          </button>
+        </div>
+
+        {/* Section Chrome Header */}
+        <div className="text-center mb-16 space-y-6">
+          <p className="text-xs font-mono uppercase tracking-widest text-white/40">
+            {dict.title}
+          </p>
           <h2 className="text-5xl md:text-7xl font-bold text-white tracking-tight leading-[1.1]">
-            Answers to your<br/>questions
+            {dict.headline} <br />
+            <span className="text-white/40">{dict.headlineHighlight}</span>
           </h2>
           <p className="text-white/50 text-xl max-w-2xl mx-auto font-light">
-            Find everything you need to know about Neko and the future of RWAs.
+            {dict.subheadline}
           </p>
         </div>
 
@@ -186,7 +210,10 @@ const FAQ: React.FC = () => {
           <Tabs
             categories={faqCategories}
             activeIndex={activeTab}
-            onSelect={(i) => { setActiveTab(i); setOpenIndex(0); }}
+            onSelect={(i) => {
+              setActiveTab(i);
+              setOpenIndex(0);
+            }}
           />
         </div>
 
@@ -194,10 +221,10 @@ const FAQ: React.FC = () => {
         <div className="max-w-4xl mx-auto">
           <AnimatePresence mode="wait">
             <motion.div
-              key={activeTab}
+              key={`${lang}-${activeTab}`}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
+              exit={{ opacity: 0, y: 0 }}
               transition={{ duration: 0.4 }}
               className="flex flex-col gap-4"
             >
@@ -206,8 +233,9 @@ const FAQ: React.FC = () => {
                   key={`${activeTab}-${index}`}
                   item={item}
                   isOpen={openIndex === index}
-                  onToggle={() => setOpenIndex(openIndex === index ? -1 : index)}
-                  index={index}
+                  onToggle={() =>
+                    setOpenIndex(openIndex === index ? null : index)
+                  }
                 />
               ))}
             </motion.div>

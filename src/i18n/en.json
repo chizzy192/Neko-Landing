@@ -1,0 +1,63 @@
+{
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "headline": "We have every answer",
+    "headlineHighlight": "you need",
+    "subheadline": "Find answers to common questions about Neko, our mission, technology, and how you can get involved",
+    "tabs": {
+      "about": "About Neko",
+      "users": "For users",
+      "developers": "For developers",
+      "partners": "For businesses and partners",
+      "general": "General and technical"
+    },
+    "about": {
+      "q1": "What is Neko?",
+      "a1": "Neko is a decentralized protocol built on Stellar designed to connect real-world assets to DeFi ecosystems.",
+      "q2": "How does Neko connect real-world assets to DeFi?",
+      "a2": "Neko tokenizes physical assets like real estate and invoice claims on Stellar, enabling them to be used as collateral or traded in DeFi.",
+      "q3": "What makes Neko different from other DeFi protocols?",
+      "a3": "Neko leverages Stellar's fast settlement, low fees, and Soroban smart contracts specifically optimized for real-world asset integration.",
+      "q4": "Is Neko built on the Stellar blockchain?",
+      "a4": "Yes, Neko Protocol is natively built on the Stellar blockchain utilizing Soroban smart contracts."
+    },
+    "users": {
+      "q1": "How can I access tokenized assets through Neko?",
+      "a1": "Connect your Stellar-compatible wallet to the Neko application to browse, lend, or borrow against tokenized assets.",
+      "q2": "What types of financial products can I use with Neko?",
+      "a2": "Users can access collateralized loans, yield-bearing real-world asset pools, and structured credit products.",
+      "q3": "Is it safe to use Neko?",
+      "a3": "Neko's smart contracts are built with strict security controls and audited for safety on the Stellar network.",
+      "q4": "Do I need a crypto wallet to use Neko?",
+      "a4": "Yes, a Stellar-compatible wallet like Freighter or Albedo is required to interact with on-chain assets."
+    },
+    "developers": {
+      "q1": "How can developers integrate Neko into their apps or wallets?",
+      "a1": "Developers can use the Neko TypeScript SDK and REST APIs to query asset state and interact with Soroban contracts.",
+      "q2": "What does the Neko SDK and API provide?",
+      "a2": "The SDK provides contract binding wrappers, transaction helpers, and real-time event listeners for Stellar testnet and mainnet.",
+      "q3": "How long does integration usually take?",
+      "a3": "Basic integration with pre-built UI components or SDK hooks can be completed in a few hours.",
+      "q4": "Where can developers find documentation or test environments?",
+      "a4": "Documentation and Soroban testnet contract bindings are available in the official Neko Protocol GitHub repository."
+    },
+    "partners": {
+      "q1": "How can fintech apps or wallets partner with Neko?",
+      "a1": "Fintechs can partner with Neko to originate RWA loans, supply institutional liquidity, or embed asset tokenization directly into their platform.",
+      "q2": "Can Neko be tailored to specific use cases or requirements?",
+      "a2": "Yes, Neko's modular contract architecture allows custom credit terms, compliance checks, and collateral structures.",
+      "q3": "What kinds of financial experiences can partners build with Neko?",
+      "a3": "Partners can build invoice factoring platforms, real estate fractional yield dApps, and cross-border trade finance solutions."
+    },
+    "general": {
+      "q1": "Which networks or protocols can interact with Neko?",
+      "a1": "Neko operates natively on Stellar testnet and mainnet, with cross-chain bridges connecting to EVM networks.",
+      "q2": "Does Neko charge fees for transactions or integrations?",
+      "a2": "Neko charges minimal protocol fees on loan originations and yield distributions, matching Stellar's low transaction costs.",
+      "q3": "How does Neko ensure transparency and stability for RWAs?",
+      "a3": "All asset reserves, valuations, and contract states are recorded immutably on Stellar with real-time auditability.",
+      "q4": "Where can I learn more or stay updated on Neko?",
+      "a4": "Follow Neko Protocol on GitHub, Twitter/X, and join the community Discord for updates and developer announcements."
+    }
+  }
+}
